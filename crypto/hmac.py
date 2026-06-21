@@ -2,7 +2,7 @@
 hmac.py
 Implements HMAC (Hash-based Message Authentication Code) from scratch,
 following RFC 2104, 
-using our own sha256() implementation as the underlying hash function.
+using my own sha256() implementation as the underlying hash function.
 
 HMAC proves a message was created by someone who knows a shared secret key, 
 without ever sending that key over the wire.
