@@ -1,6 +1,6 @@
 """
 test_sha256.py
-Tests our from-scratch sha256() implementation
+Tests my from-scratch sha256() implementation
 """
 
 import sys
