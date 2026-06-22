@@ -4,6 +4,7 @@ Tests my from-scratch hkdf_extract(), hkdf_expand(), and hkdf() functions
 against the official test vectors published in RFC 5869 (https://datatracker.ietf.org/doc/html/rfc5869).
 """
 
+#Python doesn't search sibling directories by default
 import sys
 from pathlib import Path
 
@@ -105,7 +106,7 @@ def test_output_length_matches_request() :
         okm = hkdf_expand(prk , b"some-info" , requested_length)
         assert len(okm) == requested_length
 
-if __name__ == "__main__":
+if __name__ == "__main__" :
     print(hkdf(b"salt" , b"input key" , b"" , 42).hex())
     print(hkdf(b"salt" , b"input key" , b"f0f1f2f3f4f5f6f7f8f9" , 42).hex())
 
