@@ -24,15 +24,26 @@ def test_rfc5869_case_1_basic() :
     expected_prk = "077709362c2e32df0ddc3f0dc47bba6390b6c73bb50f9c3122ec844ad7c2b3e5"
     expected_okm = ("3cb25f25faacd57a90434f64d0362f2a2d2d0a90cf1a5a4c5db02d56ecc4c5bf3"
                      "4007208d5b887185865")
-
-
     prk = hkdf_extract(salt , ikm)
-    assert prk.hex() == expected_prk , f"PRK mismatch: got {prk.hex()}"
-
-    okm = hkdf_expand(prk , info , length)
-    assert okm.hex() == expected_okm , f"OKM mismatch: got {okm.hex()}"
-
     okm_direct = hkdf(salt , ikm , info , length)
+    okm = hkdf_expand(prk , info , length)
+    
+    print("prk:\nExpected:")
+    print(expected_prk)
+    
+    print("Got:")
+    print(prk.hex())
+    print()
+    
+    print("okm:\nExpected:")
+    print(expected_okm)
+    
+    print("Got:")
+    print(okm.hex())
+    print()
+    
+    assert prk.hex() == expected_prk , f"PRK mismatch: got {prk.hex()}"
+    assert okm.hex() == expected_okm , f"OKM mismatch: got {okm.hex()}"
     assert okm_direct == okm
 
 """
@@ -71,6 +82,7 @@ def test_rfc5869_case_2_longer_inputs() :
     assert len(okm) == expected_okm_prefix_check_length
     assert okm.hex() == expected_okm
     prk = hkdf_extract(salt , ikm)
+    
     assert prk.hex() == expected_prk
 
 """
@@ -89,6 +101,15 @@ def test_rfc5869_case_3_zero_length_salt_and_info() :
     "9d201395faa4b61a96c8")
 
     okm = hkdf(salt , ikm , info , length)
+    
+    print("okm:\nExpected:")
+    print(expected_okm)
+    
+    print("Got:")
+    print(okm.hex())
+    print("size: " )
+    print(len(okm))
+    print()
 
     assert okm.hex() == expected_okm
     assert len(okm) == length
@@ -104,8 +125,14 @@ def test_output_length_matches_request() :
         assert len(okm) == requested_length
 
 if __name__ == "__main__" :
-    print(hkdf(b"salt" , b"input key" , b"" , 42).hex())
-    print(hkdf(b"salt" , b"input key" , b"f0f1f2f3f4f5f6f7f8f9" , 42).hex())
+    print("\nRFC 5869 HKDF Test")
+    test_rfc5869_case_1_basic()
+    print("PASS")
+    print()
+    test_rfc5869_case_3_zero_length_salt_and_info()
+    print("PASS")
+    print()
+    
 
 
 # ---------------------------
