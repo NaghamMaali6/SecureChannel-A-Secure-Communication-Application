@@ -85,8 +85,12 @@ if __name__ == "__main__":
     message = b"everyone you meet is fighting a battle you know nothing about, so be always kind"
     print("message: ")
     print(message.decode())
+    print("in hexadecimal:")
+    print(message.hex())
     print("key: ")
     print(key.decode())
+    print("in hexadecimal:")
+    print(key.hex())
     print("HMAC:" , hmac_sha256_hexdigest(key , message))    
     print("HMAC using Python's standard library: " , hmac.new(key , message , hashlib.sha256).hexdigest())  #using the Python's standard library to compare
     
