@@ -85,7 +85,6 @@ if __name__ == "__main__" :
 # --------------------------
 # WHAT THIS TEST FILE DOES
 # --------------------------
-#
 # Each test feeds a known input into our sha256() function and checks the
 # output against a value that the OFFICIAL specification 
 # (FIPS 180-4: https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.180-4.pdf) 
