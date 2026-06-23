@@ -9,7 +9,7 @@ from pathlib import Path
 
 sys.path.append(str(Path(__file__).resolve().parent.parent))
 
-from crypto.hkdf import hkdf_extract , hkdf_expand, hkdf
+from crypto.hkdf import hkdf_extract , hkdf_expand , hkdf
 
 """
     Standard-length IKM, salt, and info; 42 bytes of output requested.
