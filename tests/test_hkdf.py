@@ -1,7 +1,6 @@
 """
 test_hkdf.py
-Tests my from-scratch hkdf_extract(), hkdf_expand(), and hkdf() functions
-against the official test vectors published in RFC 5869 (https://datatracker.ietf.org/doc/html/rfc5869).
+Tests my from-scratch hkdf_extract(), hkdf_expand(), and hkdf() functions against the official test vectors published in RFC 5869 (https://datatracker.ietf.org/doc/html/rfc5869).
 """
 
 #Python doesn't search sibling directories by default
