@@ -3,6 +3,7 @@ test_sha256.py
 Tests my from-scratch sha256() implementation
 """
 
+#Python doesn't search sibling directories by default
 import sys
 from pathlib import Path
 
@@ -17,6 +18,12 @@ from crypto.sha256 import sha256 , sha256_hexdigest
 def test_empty_string() :
     result = sha256_hexdigest(b"")
     expected = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    print("Expected:")
+    print(expected)
+    
+    print("Got:")
+    print(result)
+    print()
     assert result == expected , f"Expected {expected} , got {result}"
 
 """
@@ -25,6 +32,12 @@ def test_empty_string() :
 def test_fips_abc() :   
     result = sha256_hexdigest(b"abc")
     expected = "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad"
+    print("Expected:")
+    print(expected)
+    
+    print("Got:")
+    print(result)
+    print()
     assert result == expected , f"Expected {expected} , got {result}"
 
 """
@@ -37,6 +50,12 @@ def test_fips_two_block_message():
     message = b"abcdbcdecdefdefgefghfghighijhijkijkljklmklmnlmnomnopnopq"
     result = sha256_hexdigest(message)
     expected = "248d6a61d20638b8e5c026930c3e6039a33ce45964ff2167f6ecedd419db06c1"
+    print("Expected:")
+    print(expected)
+    
+    print("Got:")
+    print(result)
+    print()
     assert result == expected , f"Expected {expected} , got {result}"
 
 """
@@ -49,16 +68,30 @@ def test_output_length_is_always_32_bytes() :
 
 
 if __name__ == "__main__" :
-    print(sha256_hexdigest(b""))
-    print(sha256_hexdigest(b"abc"))
-    print(sha256_hexdigest(b"abcdbcdecdefdefgefghfghighijhijkijkljklmklmnlmnomnopnopq"))
+    print("\nFIPS 180-4 SHA-256 Test")
+    test_empty_string()
+    print("PASS")
+    print()
+    test_fips_abc()
+    print("PASS")
+    print()
+    test_fips_two_block_message()
+    print("PASS")
+    print()
+    
+    
+    
 
 # --------------------------
 # WHAT THIS TEST FILE DOES
 # --------------------------
 #
-# Each test feeds a known input into our sha256() function and checks the output against a value that the OFFICIAL specification (FIPS 180-4: https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.180-4.pdf) says is correct for that exact input. 
-# If even a single bit of our implementation is wrong (wrong rotation amount, wrong constant, off-by-one in padding, etc.), the output will be completely different from the expected value 
+# Each test feeds a known input into our sha256() function and checks the
+# output against a value that the OFFICIAL specification 
+# (FIPS 180-4: https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.180-4.pdf) 
+# says is correct for that exact input. 
+# If even a single bit of our implementation is wrong (wrong rotation amount, wrong constant, off-by-one in padding, etc.), 
+# the output will be completely different from the expected value 
 #
 # We test:
 #  - the empty string (smallest possible input - good for catching padding bugs)
