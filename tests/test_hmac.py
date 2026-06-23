@@ -40,8 +40,6 @@ def test_rfc4231_case_2():
     message = b"what do ya want for nothing?"
     result = hmac_sha256_hexdigest(key, message)
     expected = "5bdcc146bf60754e6a042426089575c75a003f089d2739839dec58b964ec3843"
-    # NOTE: verify this exact value directly against RFC 4231 Section 4.3
-    # before trusting it.
     assert result == expected, f"Expected {expected}, got {result}"
 
 
