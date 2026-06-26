@@ -67,4 +67,5 @@ def derive_session_keys(shared_secret: bytes , psk: bytes) -> dict :
 #
 # References:
 # 1- https://datatracker.ietf.org/doc/html/rfc5869
-# 2- http://noiseprotocol.org/
+# 2- https://datatracker.ietf.org/doc/html/rfc8446
+# 3- http://noiseprotocol.org/
