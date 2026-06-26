@@ -209,3 +209,4 @@ def perform_handshake_as_responder(my_id: bytes , peer_id_expected: bytes , psk:
 # The HMAC tags would still match (since they never depended on which public key was used) 
 # but Alice and Bob would each actually be doing a key exchange WITH MALLORY, not with each other 
 # By including both ACTUAL exchanged public keys inside the authenticated transcript, any such substitution changes the transcript bytes, which changes the resulting HMAC, which causes verification to fail and the handshake to abort.
+# Reference: http://noiseprotocol.org/
