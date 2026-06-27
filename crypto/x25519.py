@@ -225,4 +225,6 @@ def x25519_generate_public_key(private_key: bytes) -> bytes :
 # 2- https://cryptography.io/en/latest/hazmat/primitives/asymmetric/x25519/
 # 3- https://www.cl.cam.ac.uk/teaching/2122/Crypto/curve25519.pdf
 # 4- https://www.cube.exchange/what-is/x25519
+# 5- https://drive.google.com/file/d/14-YhleSTWmuGAXXwcy74CuLAUMKtNDh7/view?usp=drive_link - Chapter 9
+# 6- https://drive.google.com/file/d/1bZ8QvLLyxKW4pxCCn6ywks5K5JYz46nV/view?usp=drive_link - chapter 10
 #
