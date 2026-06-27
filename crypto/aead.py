@@ -144,4 +144,5 @@ def chacha20_poly1305_decrypt(key: bytes , nonce: bytes , ciphertext: bytes , ta
 # 3- https://github.com/rustcrypto/aeads
 # 4- https://medium.com/@rushikajayasinghe/what-is-aead-authenticated-encryption-with-associated-data-17a5b2f42404
 # 5- https://docs.cloud.google.com/bigquery/docs/aead-encryption-concepts
-# 6- https://drive.google.com/file/d/1bZ8QvLLyxKW4pxCCn6ywks5K5JYz46nV/view?usp=drive_link - Chapter 14
+# 6- https://crypto.stanford.edu/~dabo/cryptobook/BonehShoup_0_4.pdf
+# 7- https://drive.google.com/file/d/1bZ8QvLLyxKW4pxCCn6ywks5K5JYz46nV/view?usp=drive_link - Chapter 14
