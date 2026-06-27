@@ -186,6 +186,8 @@ py -m pytest
 
 This command automatically discovers and runs all unit tests in the `tests/` directory and verifies that the implementations pass the official RFC/FIPS test vectors and protocol tests.
 
+Expected result: All unit tests should pass successfully with no failures.
+
 ---
 
 ## Security Features
