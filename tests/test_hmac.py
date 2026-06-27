@@ -79,7 +79,7 @@ def test_output_length_is_always_32_bytes() :
     tag = hmac_sha256(b"some key" , b"some message")
     assert len(tag) == 32
     
-if __name__ == "__main__":
+if __name__ == "__main__" :
     print("test using the Python's standard library:")
     key = b"nice"
     message = b"everyone you meet is fighting a battle you know nothing about, so be always kind"
