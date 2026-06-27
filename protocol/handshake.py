@@ -165,11 +165,13 @@ def perform_handshake_as_responder(my_id: bytes , peer_id_expected: bytes , psk:
     #Receive and verify the peer's tag FIRST 
     #(since they computed and can send theirs as soon as they have both public keys).
     peer_tag = receive_func()
-    verify_handshake_tag(psk , transcript , peer_tag)
 
-    #Send our own tag
+    #Compute and send OUR tag immediately.
     my_tag = compute_handshake_tag(psk , transcript)
     send_func(my_tag)
+
+    #Now verify the peer's tag.
+    verify_handshake_tag(psk , transcript , peer_tag)
 
     shared_secret = x25519(my_private_key , peer_public_key)
     return shared_secret
@@ -209,4 +211,5 @@ def perform_handshake_as_responder(my_id: bytes , peer_id_expected: bytes , psk:
 # The HMAC tags would still match (since they never depended on which public key was used) 
 # but Alice and Bob would each actually be doing a key exchange WITH MALLORY, not with each other 
 # By including both ACTUAL exchanged public keys inside the authenticated transcript, any such substitution changes the transcript bytes, which changes the resulting HMAC, which causes verification to fail and the handshake to abort.
+#
 # Reference: http://noiseprotocol.org/
